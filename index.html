@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     
+        body {
+            display: grid;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .busFare {
+            width: 600px;
+            height: 300px;
+            background-color: grey;
+            border-radius: 20px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .err2 {
+            display: grid;
+            background: grey;
+            margin-top: 20px;
+            width: 560px;
+            height: 200px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+            gap: 10px;
+        }
+
+        #natija2 {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #natija {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+   
+    <div class="busFare">
+        <h3 style="position: relative; margin-top: 100px;">Avtobus chipta narxini hisoblash</h3>
+        <label style="position: relative; margin-top: 100px;">Yo'nalish uzunligi (km):
+            <input  id="distanceInput" type="number" min="1" step="1" />
+        </label>
+        <button id="calcFareBtn" style="background-color: blue; color: white;">Hisobla</button>
+        <p id="fareResult" style="white-space: pre-line;"></p>
+    </div>
+    <div class="err2">
+        <h3 style="text-align: center;">Kino Chipta Narxi</h3>
+
+        <input type="number" id="yosh" placeholder="Yoshingizni kiriting">
+        <input type="time" id="vaqt">
+        <button onclick="kino()" style="background-color: blue; color: white;">Hisoblash</button>
+
+        <div id="natija2"></div>
+    </div>
+    <div class="err2">
+        <h3 style="text-align: center;">Talaba Final Bahosini Hisoblash</h3>
+
+        <input type="number" id="exam" placeholder="Imtihon bali (0-100)">
+        <input type="number" id="hw" placeholder="Uy vazifa bali (0-100)">
+        <input type="number" id="project" placeholder="Loyiha bali (0-100)">
+
+        <button onclick="hisobla()" style="background-color: blue; color: white;">Hisoblash</button>
+
+        <div id="natija"></div>
+    </div>
+    
+    <script>
+        // 1
+        document.getElementById('calcFareBtn').addEventListener('click', () => {
+            const raw = document.getElementById('distanceInput').value;
+            const km = parseInt(raw.trim(), 10);
+
+            if (!Number.isFinite(Number(km)) || km < 1) {
+                document.getElementById('fareResult').textContent = "Iltimos, 1 yoki undan katta musbat son kiriting.";
+                return;
+            }
+
+            let price;
+            if (km <= 10) {
+                price = 2000;
+            } else if (km <= 30) {
+                price = 2000 + (km - 10) * 150;
+            } else {
+                price = 2000 + 20 * 150 + (km - 30) * 100;
+            }
+
+            document.getElementById('fareResult').textContent = "Masofa: " + km + " km\nChipta narxi: " + price + " so'm";
+        });
+        // 2
+        function kino() {
+            let yosh = Number(document.getElementById("yosh").value);
+            let vaqt = document.getElementById("vaqt").value;
+
+            let price = 0;
+
+            if (yosh < 10) {
+                price = 5000;
+            } else if (yosh >= 10 && yosh <= 18) {
+                price = 8000;
+            } else {
+                price = 12000;
+            }
+
+            if (vaqt >= "18:00") {
+                price += 2000;
+            }
+
+            document.getElementById("natija2").innerHTML =
+                "Chipta narxi: " + price + " so‘m";
+        }
+        //3
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const raw = prompt("Iltimos, yoshingizni kiriting:");
+            if (raw === null) return;
+
+            const age = Number(raw.trim());
+            if (!Number.isFinite(age) || age <= 0) {
+                alert("Iltimos haqiqiy yosh kiriting.");
+                return;
+            }
+
+            if (age > 1 && age < 10) {
+                alert("salom kichkintoy");
+            } else if (age > 10 && age < 18) {
+                alert("salom mehmon");
+            } else if (age > 18 && age < 50) {
+                alert("salom amaki");
+            } else if (age > 50 && age < 100) {
+                alert("salom Bobo");
+            } else if (age > 110) {
+                alert("buncha yosh yashalmaydi");
+            } else {
+                alert("Sizga mos xabar mavjud emas.");
+            }
+        });
+        //4
+        function hisobla() {
+            let exam = Number(document.getElementById("exam").value);
+            let homework = Number(document.getElementById("hw").value);
+            let project = Number(document.getElementById("project").value);
+
+            let final = (exam * 0.5) + (hw * 0.2) + (project * 0.3);
+
+            let grade = "";
+
+            if (final >= 90) grade = "A";
+            else if (final >= 80) grade = "B";
+            else if (final >= 70) grade = "C";
+            else if (final >= 60) grade = "D";
+            else grade = "F";
+
+            document.getElementById("natija").innerHTML =
+                "Final ball: " + final.toFixed(1) + "<br> Baho: " + grade;
+        }
+    </script>
+</body>
+
+</html>
